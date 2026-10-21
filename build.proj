@@ -138,7 +138,7 @@
       <XunitPath Condition=" '' == '$(XunitPath)'">@(_XunitPath)</XunitPath>
     </PropertyGroup>
     <Error Text="Could not locate $(XunitExe). Please specify a $XunitPath Property" Condition="!EXISTS('$(XunitPath)')" />
-    <Exec Command="&quot;$(XunitPath)&quot; &quot;%(XunitProject.Identity)&quot; $(SpAcceptanceTestArgs)" ContinueOnError="true" IgnoreStandardErrorWarningFormat="true" >
+    <Exec Command="&quot;$(XunitPath)&quot; &quot;%(XunitProject.Identity)&quot; $(SpAcceptanceTestArgs) -parallel none -verbose" ContinueOnError="true" IgnoreStandardErrorWarningFormat="true" >
       <Output TaskParameter="ExitCode" ItemName="xUnitExitCodes"/>
     </Exec>
     <Error Text="Test error(s) occured" Code="%(xUnitExitCodes.Identity)" Condition=" '%(xUnitExitCodes.Identity)' != '0' AND '@(xUnitExitCodes)' !='' "/>
