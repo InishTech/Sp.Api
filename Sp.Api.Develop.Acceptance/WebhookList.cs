@@ -9,6 +9,7 @@ namespace Sp.Api.Develop.Acceptance
 {
 	public class WebHookList
     {
+        [Smoke]
         [Theory, AutoSoftwarePotentialApiData]
         [MediumFrequency]
         public static void ShouldBeAbleToListWebHooks( SpWebHookApi api)
