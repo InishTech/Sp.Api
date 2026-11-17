@@ -5,20 +5,19 @@
  * FOR DETAILS, SEE https://github.com/InishTech/Sp.Api/wiki/License */
 namespace Sp.Api.Issue.Acceptance
 {
-	using AutoFixture.Xunit;
-	using SemanticComparison.Fluent;
-	using Sp.Api.Consume.Acceptance;
-	using Sp.Api.Shared;
-	using Sp.Test.Helpers;
-	using System;
-	using System.Collections.Generic;
-	using System.Globalization;
-	using System.Linq;
-	using System.Net;
-	using Xunit;
-	using Xunit.Extensions;
+    using AutoFixture.Xunit;
+    using SemanticComparison.Fluent;
+    using Sp.Api.Consume.Acceptance;
+    using Sp.Api.Shared;
+    using Sp.Test.Helpers;
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Net;
+    using Xunit;
+    using Xunit.Extensions;
 
-	public static class LicenseFacts
+    public static class LicenseFacts
 	{
 		public static class GetList
 		{
@@ -245,7 +244,8 @@ namespace Sp.Api.Issue.Acceptance
 					} );
 				}
 
-				[Theory, AutoSoftwarePotentialApiData]
+                [Smoke]
+                [Theory, AutoSoftwarePotentialApiData]
 				public static void ShouldAppearInUnassignedLicensesListing( [Frozen] SpIssueApi api, RandomLicenseFromListFixture license, RandomCustomerFromListFixture customer )
 				{
 					var licenseCustomerAssignmentHref = license.Selected._links.customerAssignment.href;

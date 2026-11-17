@@ -21,7 +21,7 @@ namespace Sp.Api.Develop.Acceptance
             } );
         }
 
-        [Theory, AutoSoftwarePotentialApiData]
+        [Theory, AutoSoftwarePotentialWebHookData]
         public static void ShouldBeAbleToGetExistingWebHook( SpWebHookApi api, ExistingWebHookFixture existingWebHook )
         {
             Verify.EventuallyWithBackOff( () =>
@@ -31,7 +31,7 @@ namespace Sp.Api.Develop.Acceptance
             } );
         }
 
-        [Theory, AutoSoftwarePotentialApiData]
+        [Theory, AutoSoftwarePotentialWebHookData]
         public static void UknownWebHookShouldReturnNotFound( SpWebHookApi api, Guid anonymousGuid, ExistingWebHookFixture existingWebHook )
         {
             Verify.EventuallyWithBackOff( () =>

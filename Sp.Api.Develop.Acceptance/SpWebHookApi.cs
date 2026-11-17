@@ -8,8 +8,6 @@
 using RestSharp;
 using Sp.Api.Shared.Wrappers;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace Sp.Api.Develop.Acceptance
 {
@@ -49,10 +47,15 @@ namespace Sp.Api.Develop.Acceptance
             return Execute<WebHookRegistrationModel>( request );
         }
 
-        internal IRestResponse<List<WebHookRegistrationModel>> ListWebHooks(  )
+        internal IRestResponse<WebHookRegistrationIndexModel> ListWebHooks(  )
         {
             var request = new RestRequest( _url );
-            return Execute<List<WebHookRegistrationModel>>( request );
+            return Execute<WebHookRegistrationIndexModel>( request );
+        }
+
+        public class WebHookRegistrationIndexModel
+        {
+            public WebHookRegistrationModel[] Results { get; set; }
         }
 
         public class WebHookRegistrationModel

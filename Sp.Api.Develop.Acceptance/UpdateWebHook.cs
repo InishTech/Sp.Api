@@ -1,7 +1,7 @@
 ﻿using Newtonsoft.Json;
 using Sp.Api.Shared;
 using Sp.Test.Helpers;
-using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using Xunit;
@@ -11,7 +11,7 @@ namespace Sp.Api.Develop.Acceptance
 {
     public class UpdateWebHook
     {
-        [Theory, AutoSoftwarePotentialApiData]
+        [Theory, AutoSoftwarePotentialWebHookData]
         public static void UnmodifiedShouldYieldAccepted( SpWebHookApi api, ExistingWebHookFixture existingWebHook )
         {
             var response = api.UpdateWebHook( existingWebHook.Location, existingWebHook.RegisteredWebHook );
@@ -19,12 +19,20 @@ namespace Sp.Api.Develop.Acceptance
             Assert.Equal( HttpStatusCode.Accepted, response.StatusCode );
         }
 
-        [Theory, AutoSoftwarePotentialApiData]
-        public static void ModifiedShouldYieldAccepted( SpWebHookApi api, ExistingWebHookFixture existingWebHook, WebHookEvents[] anonymousEvents, string anonymousSecret, Uri anonymousUri )
+        [Smoke]
+        [Theory, AutoSoftwarePotentialWebHookData]
+        public static void ModifiedShouldYieldAccepted( SpWebHookApi api, ExistingWebHookFixture existingWebHook )
         {
-            var updated = new SpWebHookApi.WebHookRegistrationModel() { Actions = anonymousEvents.Select( x => x.ToString() ).Distinct().ToArray(), Secret = anonymousSecret, WebHookUri = anonymousUri };
+            var updatedActions = UpdateActions( existingWebHook.RegisteredWebHook.Actions );
+            var updated = new SpWebHookApi.WebHookRegistrationModel
+            {
+                Actions = updatedActions,
+                Secret = existingWebHook.RegisteredWebHook.Secret,
+                WebHookUri = existingWebHook.RegisteredWebHook.WebHookUri,
+                IsPaused = true // keep test webhooks deactivated
+            };
             var response = api.UpdateWebHook( existingWebHook.Location, updated );
-             
+
             Assert.Equal( HttpStatusCode.Accepted, response.StatusCode );
 
             Verify.EventuallyWithBackOff( () =>
@@ -40,6 +48,20 @@ namespace Sp.Api.Develop.Acceptance
             } );
         }
 
-        
+        static string[] UpdateActions( string[] actions )
+        {
+            var actionToSwitch = WebHookEvents.LicenseReissue.ToString();
+            var actionToKeep = WebHookEvents.LicenseIssue.ToString();
+            var updatedActions = new List<string>( actions );
+            if( !updatedActions.Contains( actionToSwitch ) )
+                updatedActions.Add( actionToSwitch );
+            else
+                updatedActions.Remove( actionToSwitch );
+
+            if( updatedActions.Count == 0 )
+                updatedActions.Add( actionToKeep );
+
+            return updatedActions.ToArray();
+        }
     }
 }

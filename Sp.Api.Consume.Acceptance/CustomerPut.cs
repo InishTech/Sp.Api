@@ -29,6 +29,7 @@ namespace Sp.Api.Consume.Acceptance
 				} ) );
 		}
 
+		[Smoke]
 		[Theory, AutoSoftwarePotentialApiData]
 		public static void ModifiedShouldYieldAccepted( [Frozen] SpCustomerApi api, string anonymousName, string anonymousExternalId, IFixture fixture )
 		{
