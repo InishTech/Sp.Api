@@ -45,7 +45,7 @@ namespace Sp.Api.Develop.Acceptance
                 Assert.Equal( updated.IsPaused, updatedWebhook.IsPaused );
 
                 // For security reasons the shared secret is not returned so this value cannot be covered in acceptance tests (it is fully covered by internal unit and integration)
-            } );
+            }, 7 );
         }
 
         static string[] UpdateActions( string[] actions )
